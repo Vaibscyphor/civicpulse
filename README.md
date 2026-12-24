@@ -1,39 +1,90 @@
-# CivicPulse Pune
+# CivicPulse
 
-**Team Zynex · Hackathon prototype**
+**AI powered civic grievance platform for Pune**
 
-A mobile-first civic grievance platform for reporting, tracking and resolving Pune neighbourhood issues. The demo works without API keys: it seeds 30 realistic tickets into browser local storage and includes a deterministic AI classification fallback. Map tiles use OpenStreetMap.
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-CivicPulse-1E3A8A)](https://vaibscyphor.github.io/civicpulse/)
+[![Next.js](https://img.shields.io/badge/Next.js-14-black?logo=nextdotjs)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-18-149eca?logo=react)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-3-06b6d4?logo=tailwindcss)](https://tailwindcss.com/)
 
-## Run locally
+**Live Demo:** [https://vaibscyphor.github.io/civicpulse/](https://vaibscyphor.github.io/civicpulse/)  
+**GitHub:** [https://github.com/Vaibscyphor/civicpulse](https://github.com/Vaibscyphor/civicpulse)
+
+## Problem
+
+Civic issues can be difficult to report, follow up on, and verify. Duplicate reports scatter community feedback, while residents have limited visibility into ward response and resolution progress.
+
+## Solution
+
+CivicPulse gives Pune residents a shared way to report neighbourhood issues, follow tickets through ward action, and confirm whether a fix worked. Officers get a priority sorted queue, while the public map and dashboard make service activity visible.
+
+## Key Features
+
+- Public Pune issue map with open, in progress, and verified ticket pins
+- Citizen reporting flow with local AI style category and severity classification
+- Nearby duplicate detection with a Me Too count and priority boost
+- Citizen ticket timeline with fixed or still bad verification
+- Mock Baner ward officer login and priority sorted work queue
+- Officer actions to start work and request citizen verification
+- Dashboard with ward totals, SLA watch list, audit log, and CSV export
+- Offline single file demo with localStorage and no external assets
+- 30 seeded civic reports across Baner, Wakad, Hinjewadi Phase 2, Kothrud, Hadapsar, and Viman Nagar
+
+## Tech Stack
+
+| Area | Technology |
+| --- | --- |
+| Web app | Next.js 14 App Router, React 18, TypeScript |
+| Styling | Tailwind CSS 3 |
+| Maps | Leaflet and OpenStreetMap in the Next.js prototype; self contained SVG Pune map in the offline demo |
+| Data | Browser localStorage for demos; Supabase Postgres schema in `supabase/schema.sql` |
+| AI classification | Local deterministic fallback in the prototype; Gemini API key reserved in `.env.example` |
+| Deployment | Vercel for Next.js; GitHub Pages for the static fallback |
+
+## Run the Offline Demo
+
+The standalone version is the easiest way to present CivicPulse, including on stage WiFi that cannot reach npm. Open `index.html` at the project root or double click [`demo-fallback/index.html`](demo-fallback/index.html). The fallback has inline CSS and JavaScript, an illustrated SVG map, and browser localStorage state.
+
+Use **Reset Demo Data** on the Dashboard to restore the 30 seeded reports. For the CP-1042 flow:
+
+1. Go to **Report issue** and submit the default pothole report at Baner Road.
+2. Choose **Add my support** in the duplicate dialog to boost CP-1042.
+3. Open **Officer queue**, select CP-1042, then choose **Start Work** and **Request Closure**.
+4. Open its citizen view and choose **Yes, Fixed** or **No, Still Bad**.
+
+## Run the Next.js Version
+
+Requires Node.js and npm. From the project directory:
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open http://localhost:3000. No credentials required. Data persists in this browser's local storage; clear site data to reset the demo. `supabase/schema.sql` defines the production Postgres tables. `.env.example` lists the planned Supabase and Gemini settings; the local prototype runs without them.
+Then open [http://localhost:3000](http://localhost:3000). The Next.js prototype runs against local browser seed data without API keys. `.env.example` lists optional integration settings, and `supabase/schema.sql` contains the database schema.
 
-## Demo flow
+## Project Structure
 
-1. Open **/report**. Leave the sample pothole text or enter another civic issue. Choose a sample photo and submit. AI category/severity appears, then a new ticket is created and routed to tracking.
-2. Open **/officer**, press **Login as Officer Rajesh - Baner Ward**, and select the new ticket. Use **Start Work**, then **Upload After Photo** or **Request Closure** to put it into citizen verification.
-3. Open the ticket’s citizen view or **/track/CP-XXXX**. Press **Yes, Fixed** to close it and turn the ticket’s map pin green. Press **No, Still Bad** to reopen it and raise priority by 20.
+```text
+app/                 Next.js App Router screens
+components/          Shared UI and map components
+lib/                 Seed data, duplicate matching, AI fallback
+public/images/       Local demo artwork
+supabase/schema.sql  Supabase Postgres schema
+demo-fallback/       Single file offline presentation demo
+index.html           Redirect to the offline demo
+```
 
-## Exact 3-minute demo cheat sheet
+## Future Scope
 
-- **0:00–0:35 — Report:** Go to `/report`. Point out the Baner Road map pin and sample issue photos. Keep “There is a deep pothole on Baner Road.” Click **Submit report**. Explain that the local AI fallback returns pothole / HIGH and checks the 50 metre duplicate radius.
-- **0:35–1:10 — Duplicate boost:** For the preloaded hero ticket, use `/report` with the default Baner Road location and pothole text, then choose **Add my support** in the duplicate dialog. Show CP-1042’s Me Too count and priority increase. (To demonstrate a new ticket instead, move the map pin away from existing reports before submitting.)
-- **1:10–2:10 — Officer:** Go to `/officer`, log in as Rajesh, open CP-1042, and click **Start Work**. Click **Upload After Photo** (or **Request Closure**) to move it to **PENDING_VERIFICATION**. Show the ward leaderboard and priority sorted queue.
-- **2:10–3:00 — Citizen verification:** Go to `/track/CP-1042`, review the timeline and photo evidence, then press **Yes, Fixed**. Visit `/` to show the green verified map pin and updated closure rate; `/dashboard` shows the audit event and CSV export.
+- Connect Supabase Auth, Postgres, and Storage for persistent multi user workflows
+- Connect Gemini for richer multilingual issue classification and summaries
+- Add Marathi and Hindi interface translations
+- Add ward level identity and role based officer access
+- Add notifications, photo evidence review, and real SLA reporting
+- Replace illustrative fallback map pins with live geospatial reporting in the deployed app
 
-## Screens
+## Team
 
-- `/` public OpenStreetMap transparency view and Pune ticket KPIs
-- `/report` citizen issue report, AI classification and nearby duplicate merge
-- `/track/[id]` citizen timeline and closure verification / reopen actions
-- `/officer` mock ward officer queue and status actions
-- `/dashboard` ward summary, breach list, audit log and CSV export
-
-## Production notes
-
-The included schema is ready to apply in Supabase. This prototype uses browser local storage to keep the demo fully self-contained. Supabase Auth/Storage and Gemini credentials are optional configuration placeholders; production persistence and model calls would need connecting before a real deployment.
+Built by **Team Zynex** for the CivicPulse hackathon prototype.
