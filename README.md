@@ -85,6 +85,6 @@ index.html           Redirect to the offline demo
 - Add notifications, photo evidence review, and real SLA reporting
 - Replace illustrative fallback map pins with live geospatial reporting in the deployed app
 
-## Team
+## Built
 
-Built by **Team Zynex** for the CivicPulse hackathon prototype.
+Built by **Vaibhavi** for the CivicPulse hackathon prototype.
